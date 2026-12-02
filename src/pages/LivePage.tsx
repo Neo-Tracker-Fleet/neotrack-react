@@ -97,7 +97,7 @@ function LiveScreen({ tab, onTab }: { tab: TrackTab; onTab: (next: TrackTab) => 
 
   /**
    * The Timeline picker lists the routes of the vehicle selected in the rail.
-   * The reference defaults to the first card (`01_TN 99 E 5395`, `R01_M_T01`);
+   * The reference defaults to the first card (`01_TN 00 XX 0000`, `R01_M_T01`);
    * scoping to the *last* vehicle listed the wrong route family.
    */
   const [selectedVehicleId, setSelectedVehicleId] = useState<string | null>(null)

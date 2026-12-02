@@ -764,7 +764,7 @@ export default function ExpensesPage() {
                 label="Select Vehicles"
                 icon={<BusIcon />}
                 selected={vehicles}
-                options={['01_TN 99 E 5395', '01_TN 99 Z 1004', '01_TN 21 B 4420']}
+                options={['01_TN 00 XX 0000', '01_TN 00 XX 0001', '01_TN 00 XX 0002']}
                 onSelect={(option) =>
                   setVehicles((prev) =>
                     option && prev.includes(option) ? prev.filter((item) => item !== option) : option ? [...prev, option] : [],

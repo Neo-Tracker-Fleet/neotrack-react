@@ -46,14 +46,14 @@ const ROUTE_TITLES: Array<[RegExp, string]> = [
   [/^\/operations\/disable-tracking\/?$/, 'Disable Tracking'],
   [/^\/operations\/announcements\/?$/, 'Announcements'],
   [/^\/operations\/?$/, 'Operations'],
-  [/^\/fleet\/?$/, 'Expense Settings'],
+  [/^\/fleet\/?$/, 'Fleet Settings'],
   [/^\/deviationsettings\/?$/, 'Deviation Settings'],
   [/^\/monitor\/?$/, 'Monitor'],
 ]
 
 /** Detail screens use the reference's middot separator, lists use a pipe. */
 const MIDDOT_TITLE =
-  /^\/(?:vehicles\/[^/]+\/view\/vehicle-details|users\/[^/]+\/view\/user-details|deviationsettings)\/?$/
+  /^\/(?:vehicles\/[^/]+\/view\/vehicle-details|users\/[^/]+\/view\/user-details|deviationsettings|fleet)\/?$/
 
 function titleFor(pathname: string): string {
   const match = ROUTE_TITLES.find(([pattern]) => pattern.test(pathname))
