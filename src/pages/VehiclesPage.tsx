@@ -187,16 +187,38 @@ export default function VehiclesPage() {
         width: 100,
         pinned: true,
         noFilter: true,
-        // The 30px kebab svg centres inside a 32px box and lands one device
-        // pixel to the right of the reference; nudge the cell content back.
-        cell: () => (
+        // The reference's kebab is a real, focusable action. It opens the
+        // vehicle's detail view; making the whole row clickable as well keeps
+        // the reference's pointer behaviour without hiding the keyboard path.
+        cell: (v) => (
           <div style={{ display: 'flex', transform: 'translateX(-1px)' }}>
-            <RowKebab />
+            <button
+              type="button"
+              aria-label={`User actions for ${v.vehicleName || 'this vehicle'}`}
+              title="View vehicle details"
+              onClick={(event) => {
+                event.stopPropagation()
+                navigate(`/vehicles/${v.vehicleId}/view/vehicle-details`)
+              }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                width: 32,
+                height: 32,
+                padding: 0,
+                border: 'none',
+                background: 'transparent',
+                cursor: 'pointer',
+              }}
+            >
+              <RowKebab />
+            </button>
           </div>
         ),
       },
     ],
-    [],
+    [navigate],
   )
 
   return (

@@ -10,6 +10,10 @@ import { useRoutes, type RouteRow } from '@/api/data'
 
 const ACTIVE_ROUTES_CSV = reportFilename('Route Plan', 'Active Routes')
 
+/** Stable ids that tie the planner's tab buttons to the panel they swap. */
+const ROUTE_PLAN_PANEL_ID = 'routeplan-panel'
+const routePlanTabId = (id: 'active' | 'plan') => `routeplan-tab-${id}`
+
 function clock(ms?: number): string {
   if (!ms) return '—'
   return new Date(ms).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true })
@@ -770,14 +774,41 @@ export default function RoutePlanPage() {
         <div className="flex flex-col">
           {/* Tabs */}
           <div className="inline-flex">
-            <div className="flex h-fit items-center gap-2 rounded-none bg-transparent p-1">
+            <div
+              role="tablist"
+              aria-label="Route planning views"
+              className="flex h-fit items-center gap-2 rounded-none bg-transparent p-1"
+            >
               {(['active', 'plan'] as const).map((id) => {
                 const selected = tab === id
                 return (
                   <button
                     key={id}
                     type="button"
+                    role="tab"
+                    id={routePlanTabId(id)}
+                    aria-selected={selected}
+                    aria-controls={ROUTE_PLAN_PANEL_ID}
+                    tabIndex={selected ? 0 : -1}
                     onClick={() => setTab(id)}
+                    onKeyDown={(event) => {
+                      const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End']
+                      if (!keys.includes(event.key)) return
+                      event.preventDefault()
+                      const tabs = Array.from(
+                        event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? [],
+                      )
+                      if (tabs.length === 0) return
+                      const current = tabs.indexOf(event.currentTarget)
+                      const nextIndex =
+                        event.key === 'Home'
+                          ? 0
+                          : event.key === 'End'
+                            ? tabs.length - 1
+                            : (current + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length
+                      tabs[nextIndex]?.focus()
+                      setTab(nextIndex === 0 ? 'active' : 'plan')
+                    }}
                     className={`relative flex h-8 w-full items-center justify-center rounded-none px-3 text-small ${
                       selected ? 'text-primary' : 'text-default-500'
                     }`}
@@ -797,7 +828,12 @@ export default function RoutePlanPage() {
             </div>
           </div>
 
-          <div className="px-1 py-3">
+          <div
+            id={ROUTE_PLAN_PANEL_ID}
+            role="tabpanel"
+            aria-labelledby={routePlanTabId(tab)}
+            className="px-1 py-3"
+          >
             {tab === 'plan' ? (
               <div className="flex flex-col gap-3 p-2">
                 <div className="flex items-center justify-between">

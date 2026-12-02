@@ -490,7 +490,9 @@ export default function ExpensesPage() {
         filterText: (r) => `${r.amount} ${r.amount.replace(/[^\d.]/g, '')}`,
         align: 'right',
       },
-      { id: 'documents', header: 'Documents', cell: () => '' },
+      /* The reference calls this column "Uploaded Files"; keep the internal id
+         stable so the CSV/export wiring and saved column state do not change. */
+      { id: 'documents', header: 'Uploaded Files', cell: () => '' },
     ],
     [],
   )

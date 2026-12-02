@@ -118,7 +118,7 @@ function Breadcrumb({ current }: { current: string }) {
               data-slot="item"
               className="flex gap-1 items-center cursor-pointer whitespace-nowrap line-clamp-1 tap-highlight-transparent outline-none data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 text-foreground/50 text-small hover:opacity-80 active:opacity-disabled transition-opacity no-underline"
             >
-              Users
+              User
             </Link>
             <span data-slot="separator" aria-hidden="true" className="px-1 rtl:rotate-180 text-foreground/50">
               <svg aria-hidden="true" fill="none" focusable="false" height="1em" role="presentation" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24" width="1em">
