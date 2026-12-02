@@ -1,0 +1,90 @@
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #f7f8fa;
+}
+
+/*
+ * Font stack — this must match the reference byte for byte.
+ *
+ * The compiled Next.js CSS ends the stack with `__Inter_Fallback_d8ebd1`, a
+ * `local("Arial")` face with metric overrides. Swapping that for
+ * `system-ui, …` changes the fallback's metrics and, more importantly, makes
+ * Chromium pick a different font for a handful of glyphs — which shows up as
+ * colour fringing on every bold vehicle name in the pixel diff.
+ */
+.__className_d8ebd1 {
+  font-family: __Inter_d8ebd1, __Inter_Fallback_d8ebd1;
+  font-style: normal;
+}
+
+/* Credits modal search field: the reference uses `placeholder:text-gray-400`. */
+.credits-search::placeholder {
+  color: #9ca3af;
+}
+
+/* Small app-level helpers that the original page markup relies on. */
+.neo-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.neo-scrollbar::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 999px;
+}
+.neo-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/*
+ * Keyboard focus ring.
+ *
+ * HeroUI ships `data-[focus-visible=true]:outline-*` utilities, but nothing in
+ * this build ever sets `data-focus-visible`, so every `outline-none` control
+ * computed to `outline: 2px solid transparent`. Drive the same token from the
+ * real pseudo-class instead. `:focus-visible` keeps pointer clicks ring-free,
+ * and `!important` outranks the pre-compiled `.outline-none` /
+ * `.focus-visible\:outline-none` utilities that ship in the captured stylesheet.
+ */
+:focus-visible {
+  outline: 2px solid hsl(var(--nextui-focus, 212.02 100% 46.67%)) !important;
+  outline-offset: 2px !important;
+}
+
+/*
+ * The skip link targets `<main tabindex="-1">`. Focusing it is a programmatic
+ * jump, not a keyboard interaction on a control, so the page-wide box is left
+ * unringed; the focused control itself already announced the move.
+ */
+main[tabindex='-1']:focus-visible {
+  outline: none !important;
+}
+
+/*
+ * First tab stop: the shell renders this off-canvas so it never takes space
+ * or shifts layout, and slides it into view the moment it receives focus.
+ */
+.neo-skip-link {
+  position: fixed;
+  top: 0;
+  left: 8px;
+  z-index: 60;
+  padding: 8px 12px;
+  border-radius: 0 0 8px 8px;
+  background: rgb(var(--color-black, 0 0 0));
+  color: rgb(var(--color-white, 255 255 255));
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-150%);
+}
+
+.neo-skip-link:focus {
+  transform: translateY(0);
+}

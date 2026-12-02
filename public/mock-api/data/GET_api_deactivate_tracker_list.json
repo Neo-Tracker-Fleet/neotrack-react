@@ -1,0 +1,1 @@
+{"status":"success","data":{"reportData":[],"columns":[{"uid":"trackerName","name":"TRACKER NAME","type":"String"},{"uid":"startDate","name":"START DATE","type":"Datetime"},{"uid":"endDate","name":"END DATE","type":"Datetime"},{"uid":"comments","name":"COMMENTS","type":"String"}]},"message":"Tracker details fetched successfully"}

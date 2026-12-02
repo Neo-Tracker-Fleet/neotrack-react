@@ -1,0 +1,1 @@
+{"status":"success","data":{"reportData":[],"columns":[{"uid":"ip","name":"IP","type":"String"},{"uid":"lastLogTime","name":"LAST LOG TIME","type":"Datetime"},{"uid":"location","name":"LOCATION","type":"String"},{"uid":"status","name":"STATUS","type":"String"}]},"message":"No data available"}

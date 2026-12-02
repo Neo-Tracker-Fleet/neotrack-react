@@ -1,0 +1,1 @@
+{"status":"success","data":{"safetyRiskSummary":{"acceleration":0,"harshBraking":0,"overSpeed":0,"totalBreach":0,"vehicleInvolved":0,"riskyDriver":0,"totalVehicle":27,"topRiskyDrivers":[],"vehiclesInvolved":[],"opted":true},"requestedFeatures":[]},"message":"Data loaded successfully"}

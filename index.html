@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neo Track</title>
+    <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
+    <link rel="preload" href="/_next/static/media/e4af272ccee01ff0-s.p.woff2" as="font" crossorigin="" type="font/woff2" />
+    <link rel="stylesheet" href="/_next/static/css/89e014f092370d6a.css" />
+    <link rel="stylesheet" href="/_next/static/css/a2c34a05352ab811.css" />
+    <link rel="stylesheet" href="/_next/static/css/efd9d6518b6e24bb.css" />
+    <script>
+      /*
+       * Counterpart to public/404.html. A static host without rewrite rules
+       * answers a deep link with public/404.html, which re-enters the app at
+       * `/?spa-redirect=<original path>`. Restore that path before the router
+       * mounts so the deep link resolves to its real route instead of the
+       * not-found page. Runs in dev and preview too, where the query key is
+       * never present, so it is a no-op there.
+       */
+      (function () {
+        'use strict'
+        var match = /[?&]spa-redirect=([^&]*)/.exec(window.location.search)
+        if (!match) return
+        var target
+        try {
+          target = decodeURIComponent(match[1])
+        } catch (error) {
+          return
+        }
+        // Only same-origin absolute paths, never a protocol-relative URL.
+        // Backslashes are normalised to slashes by browsers, so `/\host` would
+        // also become `//host`; reject those too.
+        if (target.charAt(0) !== '/' || target.charAt(1) === '/' || target.charAt(1) === '\\') return
+        try {
+          window.history.replaceState(null, '', target)
+        } catch (error) {
+          // A cross-origin or malformed target is ignored; the app still loads.
+        }
+      })()
+    </script>
+  </head>
+  <body class="bg-gray-50 __className_d8ebd1">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

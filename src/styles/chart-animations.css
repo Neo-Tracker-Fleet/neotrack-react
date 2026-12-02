@@ -1,0 +1,56 @@
+/*
+ * Chart entrance animations.
+ *
+ * The captured site animates its charts once, as they appear; this build used
+ * to paint them fully formed. Everything here is transition-only: the keyframes
+ * end on the element's own inline value (no `to` keyframe) and use
+ * `animation-fill-mode: backwards`, so once the animation retires the element
+ * is byte-identical to the settled static markup. `prefers-reduced-motion:
+ * reduce` never matches the block, which leaves the final state in place with
+ * no running animation at all.
+ */
+
+@keyframes neo-chart-ring-sweep {
+  from {
+    /* Circumference, supplied inline as a custom property. */
+    stroke-dashoffset: var(--neo-chart-circumference);
+  }
+}
+
+@keyframes neo-chart-bar-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes neo-chart-bar-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .neo-chart-ring {
+    animation: neo-chart-ring-sweep 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  /* Horizontal fills (percentage bars) grow from their left edge. */
+  .neo-chart-bar-x {
+    transform-origin: left;
+    animation: neo-chart-bar-grow-x 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  /* Vertical fills (HTML blocks) grow up from their own baseline. */
+  .neo-chart-bar-y {
+    transform-origin: bottom;
+    animation: neo-chart-bar-grow-y 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  /* Same growth for an SVG <rect>: fill-box makes `bottom` the rect's own
+     bottom edge rather than the viewBox baseline. */
+  .neo-chart-bar-up {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: neo-chart-bar-grow-y 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}

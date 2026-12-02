@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neo Track</title>
+    <script>
+      /*
+       * Fallback for static hosts without an SPA rewrite rule (GitHub Pages,
+       * S3/CloudFront without a custom error document, a bare nginx `root`).
+       *
+       * Such a host has no /users/VljbZjf/view/user-details file, so it answers
+       * the deep link with this document and a 404 status. Re-enter the app at
+       * the root and carry the requested path across; the matching snippet in
+       * index.html restores it before the router mounts.
+       *
+       * Keep the query key in sync with index.html.
+       */
+      (function () {
+        'use strict'
+        var loc = window.location
+        var target = loc.pathname + loc.search + loc.hash
+        loc.replace('/?spa-redirect=' + encodeURIComponent(target))
+      })()
+    </script>
+  </head>
+  <body>
+    <p style="font-family: system-ui, sans-serif; padding: 24px">Loading Neo Track&hellip;</p>
+    <noscript>
+      <p style="font-family: system-ui, sans-serif; padding: 0 24px 24px">
+        Neo Track needs JavaScript. Open <a href="/">the app</a> directly.
+      </p>
+    </noscript>
+  </body>
+</html>

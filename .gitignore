@@ -1,0 +1,21 @@
+﻿# deps / build
+node_modules/
+dist/
+.vite/
+
+# env (never commit a key or token)
+.env
+.env.local
+.env.*.local
+
+# test artifacts
+tools/parity/out/
+tools/parity/__pycache__/
+tests/__pycache__/
+.pytest_cache/
+test-results/
+playwright-report/
+.playwright-cli/
+
+# logging
+npm-debug.log*

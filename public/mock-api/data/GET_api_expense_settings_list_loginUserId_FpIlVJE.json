@@ -1,0 +1,1 @@
+{"status":"success","data":{"vendors":[{"id":176,"name":"User 1","phone":"XXXXXXXX11","address":"Address withheld"}],"fuelStations":[],"repairExpenseTypes":[{"id":3313,"name":"User 2"},{"id":3279,"name":"User 3"}],"otherExpenseTypes":[{"id":3280,"name":"User 4"}]},"message":"Data loaded successfully"}

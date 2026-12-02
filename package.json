@@ -1,0 +1,47 @@
+{
+  "name": "neotrack-react",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "React + TypeScript rewrite of the Neo Track fleet dashboard, running on captured API data via MSW.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "verify": "node scripts/verify-app.mjs",
+    "mock:api": "node scripts/build-mock-api-raw.mjs",
+    "mock:raw": "node scripts/build-mock-api-raw.mjs",
+    "mock:safe": "node scripts/build-mock-api.mjs",
+    "test:smoke": "powershell -NoProfile -ExecutionPolicy Bypass -File tests/run-smoke.ps1"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.59.0",
+    "apexcharts": "3.54.1",
+    "clsx": "^2.1.1",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.451.0",
+    "react": "^18.3.1",
+    "react-apexcharts": "1.4.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2",
+    "recharts": "^2.13.0"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.12",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.2",
+    "autoprefixer": "^10.4.20",
+    "msw": "^2.4.11",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.13",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.8"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
+  }
+}

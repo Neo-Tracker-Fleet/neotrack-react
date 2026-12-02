@@ -1,0 +1,1 @@
+{"code":200,"status":"success","data":{"statistics":{"summary":{"totalBreach":0,"vehicleInvolved":0,"riskyDriver":0,"totalVehicle":5},"trends":[{"date":1795545000000,"acceleration":0,"harshBraking":0,"overSpeed":0}]}},"message":"Data loaded successfully"}

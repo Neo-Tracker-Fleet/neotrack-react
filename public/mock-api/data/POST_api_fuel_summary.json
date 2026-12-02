@@ -1,0 +1,1 @@
+{"status":"success","data":{"fuelSensorSummary":{"fuelOpted":true,"fuelRefilling":{"totalLitres":34.63,"totalVehicles":27,"affectedVehicles":1},"lowFuel":{"totalVehicles":27,"lowFuelVehicles":0,"fuelLimit":20},"fuelDrop":{"totalLitres":0,"totalVehicles":27,"affectedVehicles":0},"opted":false}},"message":"Data loaded successfully."}

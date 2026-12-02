@@ -1,0 +1,1 @@
+{"status":"success","data":{"reportData":[],"columns":[{"uid":"date","name":"DATE","type":"Datetime"},{"uid":"operation","name":"OPERATION","type":"Number"},{"uid":"message","name":"MESSAGE","type":"String"},{"uid":"actionBy","name":"ACTION BY","type":"String"}]},"message":"No operation history found"}
