@@ -27,6 +27,9 @@ interface LiveRailProps {
   /** Reports the active counter tab so the map can swap to that capture. */
   onFilter?: (next: LiveFilter) => void
   filter?: LiveFilter
+  /** Controlled card selection; the Timeline picker follows the selected card. */
+  selectedId?: string | null
+  onSelect?: (clientId: string) => void
   /** Stacked layout (< 1200px): full-width rail above the map. */
   compact?: boolean
 }
@@ -39,6 +42,8 @@ export default function LiveRail({
   loading = false,
   filter: filterProp,
   onFilter,
+  selectedId,
+  onSelect,
   compact = false,
 }: LiveRailProps) {
   const [filterState, setFilterState] = useState<Filter>('All')
@@ -48,7 +53,12 @@ export default function LiveRail({
     onFilter?.(next)
   }
   const [query, setQuery] = useState('')
-  const [selected, setSelected] = useState<string | null>(null)
+  const [selectedState, setSelectedState] = useState<string | null>(null)
+  const selected = selectedId ?? selectedState
+  const selectVehicle = (clientId: string) => {
+    setSelectedState(clientId)
+    onSelect?.(clientId)
+  }
   const [notice, setNotice] = useState('')
   /* `opacity-0 hover:!opacity-100` has no focus variant in this build's CSS and
      the `data-[focus-visible=true]` utilities never fire, so a focused clear
@@ -318,9 +328,9 @@ export default function LiveRail({
                     ? 'bg-neo-yellow/5 shadow-md ring-1 ring-neo-yellow'
                     : 'bg-content1 shadow-small ring-1 ring-transparent hover:shadow-sm hover:ring-1 hover:ring-gray-200'
                 }`}
-                onClick={() => setSelected(vehicle.clientId)}
+                onClick={() => selectVehicle(vehicle.clientId)}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') setSelected(vehicle.clientId)
+                  if (e.key === 'Enter' || e.key === ' ') selectVehicle(vehicle.clientId)
                 }}
               >
                 <div className="flex">
@@ -331,7 +341,7 @@ export default function LiveRail({
                           <p className="w-7/12 truncate p-2 px-2 text-sm font-bold text-neo-black" title={vehicle.name}>
                             {vehicle.name}
                           </p>
-                          <p className="w-5/12 text-end text-xs">Since {since(vehicle.location?.ti)}</p>
+                          <p className="w-5/12 text-end text-xs">{since(vehicle.location?.ti)}</p>
                         </div>
                         <div />
                         <div className="flex justify-between">

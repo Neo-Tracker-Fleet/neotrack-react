@@ -137,7 +137,16 @@ function LiveLegend({ compact = false }: { compact?: boolean }) {
   )
 }
 
-function VehicleSpinner({ count }: { count: number | string }) {
+/**
+ * The 28×28 slot to the right of the legend.
+ *
+ * The reference renders the count ring only while the vehicle request is in
+ * flight; once it settles the slot stays as an empty `h-7 w-7` spacer. Our
+ * first build always spun the ring, so `/live` looked permanently loading even
+ * after the dashboard had resolved.
+ */
+function VehicleSpinner({ count, loading }: { count: number | string; loading: boolean }) {
+  if (!loading) return <div className="h-7 w-7" />
   return (
     <div className="h-7 w-7">
       <div aria-label="Loading" className="relative inline-flex flex-col items-center justify-center gap-0">
@@ -159,6 +168,8 @@ interface LiveMapHeaderProps {
   onTab: (t: 'maps' | 'timeline') => void
   /** Vehicle count printed inside the loading ring; `—`/`…` while unknown. */
   count?: number | string
+  /** True only while the dashboard request is in flight (ring, then spacer). */
+  countLoading?: boolean
   /**
    * `true` when the dashboard request failed and no vehicles could be read.
    * The ring is then removed rather than showing a dashed `—` that still
@@ -179,6 +190,7 @@ export default function LiveMapHeader({
   tab,
   onTab,
   count = 3,
+  countLoading = false,
   countUnavailable = false,
   routes = [],
   routeId,
@@ -299,7 +311,7 @@ export default function LiveMapHeader({
                     <span className="flex-1 text-inherit font-normal px-1 pl-0.5">Card not tapped</span>
                   </div>
                 </div>
-                {countUnavailable ? null : <VehicleSpinner count={count} />}
+                {countUnavailable ? null : <VehicleSpinner count={count} loading={countLoading} />}
               </div>
             </div>
           </div>
@@ -369,7 +381,7 @@ export default function LiveMapHeader({
             <div className="flex w-full max-w-sm items-center gap-2" />
             <div className="col-span-2 flex items-center justify-end">
               <LiveLegend compact={compact} />
-              {countUnavailable ? null : <VehicleSpinner count={count} />}
+              {countUnavailable ? null : <VehicleSpinner count={count} loading={countLoading} />}
             </div>
           </div>
         </div>

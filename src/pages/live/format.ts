@@ -46,7 +46,7 @@ export function hhmm(ms?: number | null): string {
   return `${h12(p.hours)}:${pad2(p.minutes)} ${p.hours >= 12 ? 'PM' : 'AM'}`
 }
 
-/** `Nov 25, 05:10 PM` — the Live rail "Since …" stamp. */
+/** `Nov 25, 05:10 PM` — the Live rail card timestamp. */
 export function since(ms?: number | null): string {
   if (!ms) return '—'
   const p = istParts(ms)
@@ -84,7 +84,7 @@ export function fromIstDate(year: number, month: number, day: number, hours = 0,
   return Date.UTC(year, month - 1, day, hours, minutes) - IST_OFFSET_MS
 }
 
-/** First letters of the first two words (`PERSON NAME` → `SP`). */
+/** First letters of the first two words (`PERSON NAME` → `PN`). */
 export function initials(name?: string): string {
   const words = (name ?? '').trim().split(/\s+/).filter(Boolean)
   const out = words

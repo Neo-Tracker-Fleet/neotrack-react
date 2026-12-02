@@ -32,14 +32,14 @@ import { guarded } from './RouteErrorBoundary'
  */
 const ROUTE_TITLES: Array<[RegExp, string]> = [
   [/^\/dashboard\/?$/, 'Dashboard'],
-  [/^\/live\/?$/, 'Live Tracking'],
+  [/^\/live\/?$/, 'Live'],
   [/^\/vehicles\/[^/]+\/view\/vehicle-details\/?$/, 'Vehicle Details'],
   [/^\/vehicles\/?$/, 'Vehicles'],
   [/^\/drivers\/?$/, 'Drivers'],
   [/^\/users\/[^/]+\/view\/user-details\/?$/, 'User Details'],
   [/^\/users\/?$/, 'Users'],
   [/^\/routeplan\/view-on-map\/?$/, 'Route Plan — View on Map'],
-  [/^\/routeplan\/?$/, 'Route Plan'],
+  [/^\/routeplan\/?$/, 'Routes Plan'],
   [/^\/reports\/?$/, 'Reports'],
   [/^\/expensereports\/?$/, 'Expense Reports'],
   [/^\/operations\/temp-vehicle-assign\/?$/, 'Temporary Vehicle Assignment'],
@@ -51,9 +51,14 @@ const ROUTE_TITLES: Array<[RegExp, string]> = [
   [/^\/monitor\/?$/, 'Monitor'],
 ]
 
+/** Detail screens use the reference's middot separator, lists use a pipe. */
+const MIDDOT_TITLE =
+  /^\/(?:vehicles\/[^/]+\/view\/vehicle-details|users\/[^/]+\/view\/user-details|deviationsettings)\/?$/
+
 function titleFor(pathname: string): string {
   const match = ROUTE_TITLES.find(([pattern]) => pattern.test(pathname))
-  return match ? `${match[1]} — Neo Track` : 'Page Not Found — Neo Track'
+  if (!match) return 'Page Not Found | Neo Track'
+  return `${match[1]} ${MIDDOT_TITLE.test(pathname) ? '·' : '|'} Neo Track`
 }
 
 function RouteTitle() {

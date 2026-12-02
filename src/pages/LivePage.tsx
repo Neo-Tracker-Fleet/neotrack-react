@@ -96,18 +96,22 @@ function LiveScreen({ tab, onTab }: { tab: TrackTab; onTab: (next: TrackTab) => 
   const [fleetOn, setFleetOn] = useState(false)
 
   /**
-   * The Timeline picker lists the routes of the *last* vehicle in the rail —
-   * that is what the reference defaults to (R05_M_T01 with its three options).
+   * The Timeline picker lists the routes of the vehicle selected in the rail.
+   * The reference defaults to the first card (`01_TN 99 E 5395`, `R01_M_T01`);
+   * scoping to the *last* vehicle listed the wrong route family.
    */
-  const lastVehicle = vehicles[vehicles.length - 1]?.name
+  const [selectedVehicleId, setSelectedVehicleId] = useState<string | null>(null)
+  const selectedVehicle =
+    vehicles.find((vehicle) => vehicle.clientId === selectedVehicleId) ?? vehicles[0]
+  const selectedVehicleName = selectedVehicle?.name
   const routes = useMemo(() => {
     const all = routesPayload?.reportData ?? []
-    const scoped = lastVehicle ? all.filter((r) => r.vehicleName === lastVehicle) : []
+    const scoped = selectedVehicleName ? all.filter((r) => r.vehicleName === selectedVehicleName) : []
     return (scoped.length ? scoped : all).map((r) => ({
       routeId: r.routeId,
       routeName: r.routeName,
     }))
-  }, [routesPayload, lastVehicle])
+  }, [routesPayload, selectedVehicleName])
 
   const [routeId, setRouteId] = useState<string | number | null>(null)
   const activeRoute = routeId ?? routes[0]?.routeId ?? null
@@ -138,6 +142,8 @@ function LiveScreen({ tab, onTab }: { tab: TrackTab; onTab: (next: TrackTab) => 
         loading={isPending}
         filter={filter}
         onFilter={setFilter}
+        selectedId={selectedVehicleId}
+        onSelect={setSelectedVehicleId}
         compact={stacked}
       />
 
@@ -158,6 +164,7 @@ function LiveScreen({ tab, onTab }: { tab: TrackTab; onTab: (next: TrackTab) => 
           tab={mapTab}
           onTab={setMapTab}
           count={ringCount}
+          countLoading={isPending}
           countUnavailable={dashboardUnavailable}
           routes={routes}
           routeId={activeRoute}
